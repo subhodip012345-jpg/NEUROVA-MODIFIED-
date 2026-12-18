@@ -1,0 +1,18 @@
+### Health check
+GET http://127.0.0.1:5000/api/health
+
+### Predict (needs the REST Client extension: click "Send Request")
+POST http://127.0.0.1:5000/api/predict
+Content-Type: application/json
+
+{
+  "target_mass_me": 0.9,
+  "mass_ratio": 0.12,
+  "target_density": 5200,
+  "projectile_density": 4500,
+  "impact_velocity_kms": 10,
+  "impact_angle_deg": 45
+}
+
+### Model metrics
+GET http://127.0.0.1:5000/api/metrics

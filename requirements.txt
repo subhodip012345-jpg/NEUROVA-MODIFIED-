@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.1
+scikit-learn==1.9.1
+flask>=3.0
+waitress>=3.0
+joblib>=1.3

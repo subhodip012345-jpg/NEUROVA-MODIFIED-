@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurova — Planetary Collision Predictor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A100F'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%239DBD87' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%239DBD87' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23D3A16B'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600&family=Neonderthaw&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <noscript><style>#doom-loader{display:none!important;}body.is-loading{overflow:auto!important;}</style></noscript>
+</head>
+<body class="is-loading" id="top">
+  <div id="doom-loader" class="doom-loader" role="status" aria-live="polite" aria-label="Loading Prediction of Planetary Collision">
+    <div class="doom-loader-inner">
+      <span class="doom-corner tl" aria-hidden="true"></span>
+      <span class="doom-corner tr" aria-hidden="true"></span>
+      <span class="doom-corner bl" aria-hidden="true"></span>
+      <span class="doom-corner br" aria-hidden="true"></span>
+
+      <div class="doom-meta-top" aria-hidden="true">
+        <span>SYS.00 // DOOMSDAY PROTOCOL</span>
+        <span>SOLVER: TWO-BODY ML</span>
+      </div>
+
+      <div class="doom-stage" aria-hidden="true">
+        <svg class="doom-portrait" viewBox="0 0 360 400" width="360" height="400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="doom-cloak-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#16251E" stop-opacity="0.92"/>
+              <stop offset="68%" stop-color="#101A16" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#0A100F" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="doom-mask-lit" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1D3027" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#101A16" stop-opacity="0.92"/>
+            </linearGradient>
+            <linearGradient id="doom-clasp-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D3A16B" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#D3A16B" stop-opacity="0.10"/>
+            </linearGradient>
+            <linearGradient id="doom-bottom-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="84%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="doom-torso-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="400">
+              <rect x="0" y="0" width="360" height="400" fill="url(#doom-bottom-grad)"/>
+            </mask>
+          </defs>
+
+          <!-- Minimal observatory reticle framing the enlarged character -->
+          <g class="doom-reticle">
+            <circle cx="164" cy="186" r="162" stroke="rgba(157,189,135,0.14)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle cx="164" cy="186" r="126" stroke="rgba(157,189,135,0.08)" stroke-width="1"/>
+            <line x1="164" y1="10" x2="164" y2="34" stroke="rgba(157,189,135,0.24)" stroke-width="1"/>
+            <line x1="164" y1="338" x2="164" y2="362" stroke="rgba(157,189,135,0.24)" stroke-width="1"/>
+            <line x1="-8" y1="186" x2="16" y2="186" stroke="rgba(157,189,135,0.24)" stroke-width="1"/>
+            <line x1="312" y1="186" x2="336" y2="186" stroke="rgba(157,189,135,0.24)" stroke-width="1"/>
+          </g>
+
+          <g mask="url(#doom-torso-fade)">
+            <!-- Layer 0: Multi-Plane Cel Shading & Specular Planes -->
+            <g class="doom-facets">
+              <!-- Full hood & draped cape volume -->
+              <path d="M 26 96 C 64 74, 118 54, 168 54 C 204 54, 224 68, 242 92 L 236 118 L 243 148 L 260 184 C 296 218, 336 276, 356 356 L 358 394 L 36 394 C 42 356, 48 316, 56 284 L 82 234 C 58 200, 38 152, 26 96 Z" fill="url(#doom-cloak-fade)"/>
+              <!-- Lit upper hood & shoulder cloth highlight ribbons (upper-left light source) -->
+              <path d="M 32 96 C 72 74, 120 57, 165 56 C 146 66, 134 78, 130 98 C 96 89, 64 90, 32 96 Z" fill="#9DBD87" fill-opacity="0.11"/>
+              <path d="M 86 258 C 134 238, 184 214, 234 206 L 248 214 C 194 226, 140 248, 86 272 Z" fill="#9DBD87" fill-opacity="0.10"/>
+              <path d="M 88 280 C 144 256, 200 234, 258 228 L 268 238 C 210 246, 152 268, 88 294 Z" fill="#9DBD87" fill-opacity="0.08"/>
+              <!-- Deep recessed inner cowl void -->
+              <path d="M 29 96 C 58 95, 86 100, 114 114 C 134 128, 144 156, 142 192 C 139 214, 126 232, 108 238 C 92 242, 78 234, 68 214 C 48 178, 36 138, 29 96 Z" fill="#0A100F" fill-opacity="0.97"/>
+              <!-- Metallic faceplate base & shadowed right cheek -->
+              <path d="M 61 116 L 94 115 L 118 126 L 128 144 L 126 184 L 116 212 C 102 222, 86 226, 71 224 L 69 208 L 74 190 L 71 168 L 58 168 L 62 136 Z" fill="url(#doom-mask-lit)"/>
+              <!-- Lit metallic highlight planes (forehead brow, nose ridge, under-eye cheek, chin) -->
+              <path d="M 62 117 L 94 116 L 106 122 L 82 141 L 62 135 Z" fill="#E4EAE5" fill-opacity="0.15"/>
+              <path d="M 71 143 L 62 158 L 59 170 L 71 165 Z" fill="#E4EAE5" fill-opacity="0.20"/>
+              <path d="M 85 151 C 100 148, 114 142, 126 138 L 126 146 C 115 155, 102 160, 91 158 Z" fill="#E4EAE5" fill-opacity="0.16"/>
+              <path d="M 70 194 C 82 191, 93 194, 98 202 L 96 220 C 86 224, 77 224, 71 223 L 70 208 Z" fill="#E4EAE5" fill-opacity="0.13"/>
+              <!-- Deep shadow cheek & eye-socket pockets -->
+              <path d="M 82 144 C 89 135, 102 128, 119 128 C 124 132, 124 137, 117 140 C 105 141, 95 147, 84 150 Z" fill="#0A100F" fill-opacity="0.96"/>
+              <path d="M 101 160 C 114 155, 126 148, 134 144 L 136 196 C 130 208, 120 218, 104 224 L 102 200 L 99 180 Z" fill="#0A100F" fill-opacity="0.88"/>
+              <!-- Brass clasp beveled body & recessed inner core -->
+              <path d="M 85 276 C 74 276, 60 286, 52 304 C 46 320, 46 338, 52 348 L 58 349 C 74 338, 86 314, 88 286 C 88 280, 87 277, 85 276 Z" fill="url(#doom-clasp-fill)"/>
+              <path d="M 74 285 C 65 292, 57 307, 54 323 C 53 331, 55 336, 59 337 C 68 327, 76 308, 78 289 C 78 286, 76 285, 74 285 Z" fill="#0A100F" fill-opacity="0.96"/>
+            </g>
+
+            <!-- Layer 1: Primary Outer Hood & Cloak Silhouette (#9DBD87, bold comic contour) -->
+            <g class="doom-stroke-primary">
+              <path class="doom-draw" data-delay="40" data-dur="880"
+                    d="M 26 96 C 64 74, 118 54, 168 54 C 204 54, 224 68, 242 92 C 237 112, 236 126, 243 148 C 248 164, 256 176, 260 184 C 296 218, 336 276, 356 356 L 358 394"/>
+              <path class="doom-draw" data-delay="90" data-dur="780"
+                    d="M 26 96 C 32 126, 44 156, 58 186 C 66 204, 75 221, 82 234"/>
+              <path class="doom-draw" data-delay="130" data-dur="760"
+                    d="M 26 96 C 56 94, 82 99, 106 109 C 124 117, 136 132, 141 154 C 146 182, 143 206, 134 228"/>
+              <path class="doom-draw" data-delay="210" data-dur="680"
+                    d="M 48 338 C 44 358, 40 376, 36 394"/>
+            </g>
+
+            <!-- Layer 2: Organic Hood Creases, Weathered Cracks & Draped Mantle Folds (#7EA069) -->
+            <g class="doom-stroke-folds">
+              <!-- Hood crown & brow cloth folds + weathered seams -->
+              <path class="doom-draw" data-delay="140" data-dur="720"
+                    d="M 178 56 C 164 90, 156 128, 158 166 C 159 190, 156 210, 148 224"/>
+              <path class="doom-draw" data-delay="170" data-dur="640"
+                    d="M 204 64 C 216 86, 216 118, 204 152 C 196 176, 182 200, 166 220"/>
+              <path class="doom-draw" data-delay="190" data-dur="560"
+                    d="M 158 56 C 136 66, 110 71, 82 76"/>
+              <path class="doom-draw" data-delay="210" data-dur="520"
+                    d="M 44 92 C 74 85, 108 90, 142 104"/>
+              <path class="doom-draw" data-delay="230" data-dur="440"
+                    d="M 136 74 C 126 82, 121 90, 122 96 M 132 82 C 142 88, 150 96, 154 106"/>
+              <path class="doom-draw" data-delay="250" data-dur="460"
+                    d="M 164 62 C 186 70, 202 82, 214 96 M 234 104 C 222 126, 216 148, 212 174"/>
+              <!-- Rear hood pinch folds -->
+              <path class="doom-draw" data-delay="270" data-dur="420"
+                    d="M 228 164 C 238 164, 246 166, 252 169 M 220 176 C 234 174, 246 176, 256 178 M 212 188 C 228 186, 242 187, 258 188"/>
+              <!-- Sweeping mantle waves radiating from neck & clasp -->
+              <path class="doom-draw" data-delay="290" data-dur="640"
+                    d="M 84 242 C 126 226, 176 206, 232 194 C 246 191, 256 190, 264 192"/>
+              <path class="doom-draw" data-delay="330" data-dur="660"
+                    d="M 86 260 C 134 240, 188 218, 244 210 C 260 208, 272 210, 282 214"/>
+              <path class="doom-draw" data-delay="370" data-dur="660"
+                    d="M 88 278 C 144 254, 202 232, 260 226 C 276 225, 288 228, 298 234"/>
+              <path class="doom-draw" data-delay="410" data-dur="640"
+                    d="M 86 298 C 146 272, 208 250, 268 248 C 284 248, 298 252, 310 260"/>
+              <path class="doom-draw" data-delay="450" data-dur="600"
+                    d="M 114 308 C 176 282, 236 274, 292 284 C 308 288, 320 296, 330 306"/>
+              <path class="doom-draw" data-delay="490" data-dur="520"
+                    d="M 192 296 C 234 294, 272 302, 304 316 M 92 332 C 126 318, 160 310, 194 308"/>
+            </g>
+
+            <!-- Layer 3: Sculpted Metallic Faceplate & Anatomical Contours (#E4EAE5 / #A4B3A8) -->
+            <g class="doom-stroke-mask">
+              <!-- Outer anatomical profile: temple -> cheekbone notch -> nose -> upper/lower lip -> chin -> curved jaw -->
+              <path class="doom-draw" data-delay="210" data-dur="720"
+                    d="M 61 116 L 59 134 L 66 141 C 62 152, 58 162, 58 169 C 58 173, 62 174, 71 167 L 74 188 L 69 197 L 70 211 L 71 224 C 84 225, 98 220, 114 210 C 121 190, 124 168, 124 146"/>
+              <!-- Sculpted heavy scowl brow ridge & forehead ribs -->
+              <path class="doom-draw" data-delay="260" data-dur="560"
+                    d="M 60 135 C 67 136, 73 139, 79 144 C 90 134, 105 127, 122 127"/>
+              <path class="doom-draw" data-delay="300" data-dur="440"
+                    d="M 63 118 L 65 135 M 70 116 L 71 134 M 79 116 L 74 136 M 92 115 L 78 138 M 105 121 L 83 141"/>
+              <!-- Hooked metallic nose ridge & side plane -->
+              <path class="doom-draw" data-delay="340" data-dur="460"
+                    d="M 70 144 C 65 154, 61 163, 61 170 M 72 145 L 78 156 L 74 165"/>
+              <!-- Deep dark eye socket rim & sculpted under-eye cheekplate -->
+              <path class="doom-draw" data-delay="380" data-dur="500"
+                    d="M 83 144 C 92 134, 104 128, 120 128 C 124 132, 124 137, 118 140 C 106 142, 95 147, 85 151"/>
+              <path class="doom-draw" data-delay="420" data-dur="480"
+                    d="M 85 152 C 100 149, 114 143, 126 138 C 126 147, 116 155, 102 160 L 91 158"/>
+              <!-- Double-edged diagonal Doom cheekplate armor seam -->
+              <path class="doom-draw" data-delay="450" data-dur="520"
+                    d="M 75 164 C 84 170, 91 177, 95 186 C 98 197, 98 209, 97 220"/>
+              <path class="doom-draw" data-delay="480" data-dur="500"
+                    d="M 79 161 C 88 167, 95 174, 99 183 C 102 195, 102 207, 101 218"/>
+              <!-- Right jaw shadow plane contour -->
+              <path class="doom-draw" data-delay="510" data-dur="440"
+                    d="M 103 160 C 112 172, 116 188, 115 208"/>
+              <!-- Stern downturned mouth slit & chin shadow bevel -->
+              <path class="doom-draw" data-delay="530" data-dur="380"
+                    d="M 69 193 C 78 190, 88 192, 96 198 M 73 199 C 77 198, 81 198, 84 199"/>
+              <path class="doom-draw" data-delay="560" data-dur="360"
+                    d="M 72 205 C 77 208, 80 214, 80 222"/>
+            </g>
+
+            <!-- Layer 4: Fine Ink Cross-Hatching & Shadow Ribs (0.85px) -->
+            <g class="doom-stroke-hatch">
+              <!-- Cowl hair/shadow fibers above brow & beneath hood overhang -->
+              <path class="doom-draw" data-delay="520" data-dur="360"
+                    d="M 60 105 L 60 114 M 66 104 L 66 113 M 72 104 L 72 113 M 78 105 L 77 113 M 84 106 L 82 113 M 90 108 L 87 114 M 96 110 L 92 115"/>
+              <!-- Inner hood fold shadow ticks -->
+              <path class="doom-draw" data-delay="560" data-dur="360"
+                    d="M 157 104 L 164 101 M 155 116 L 162 113 M 154 128 L 160 125 M 154 140 L 159 137 M 155 154 L 160 151"/>
+              <!-- Cheek highlight & jaw shadow cross-hatching -->
+              <path class="doom-draw" data-delay="590" data-dur="340"
+                    d="M 100 151 L 99 157 M 108 147 L 107 155 M 117 143 L 115 151 M 122 208 L 126 203 M 126 211 L 130 205 M 130 212 L 133 207"/>
+              <!-- Collar drapery shadow trough ribs -->
+              <path class="doom-draw" data-delay="610" data-dur="380"
+                    d="M 148 265 C 166 258, 184 252, 202 248 M 214 267 C 234 265, 254 266, 274 270 M 228 292 C 250 293, 272 297, 294 304"/>
+            </g>
+
+            <!-- Layer 5: 3D Beveled Circular Shoulder Cloak Clasp (#D3A16B) -->
+            <g class="doom-stroke-amber">
+              <!-- Outer crescent rim -->
+              <path class="doom-draw" data-delay="560" data-dur="520"
+                    d="M 52 348 C 68 342, 84 316, 88 286 C 89 278, 84 274, 75 277 C 64 282, 54 297, 49 316 C 46 328, 47 340, 52 348 Z"/>
+              <!-- Inner cutout rim -->
+              <path class="doom-draw" data-delay="620" data-dur="440"
+                    d="M 56 337 C 67 328, 76 309, 78 290 C 79 285, 76 283, 71 286 C 63 292, 56 307, 54 322 C 53 329, 54 335, 56 337 Z"/>
+              <!-- Flush metallic plate seams & specular arc -->
+              <path class="doom-draw" data-delay="690" data-dur="340"
+                    d="M 76 286 L 87 284 M 74 305 L 84 307 M 65 326 L 74 331 M 83 280 C 81 296, 75 314, 65 330"/>
+            </g>
+
+            <!-- Layer 6: Piercing Eye Slits Ignition -->
+            <g class="doom-eyes">
+              <path d="M 62 140 L 73 141 L 69 145 Z"/>
+              <path d="M 90 139 C 96 135, 103 134, 108 135 C 104 140, 97 143, 90 142 Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="doom-loader-title" id="doom-title" aria-label="Prediction of Planetary Collision">Prediction of Planetary Collision</h2>
+
+      <div class="doom-progress-wrap" aria-hidden="true">
+        <div class="doom-progress-track">
+          <div class="doom-progress-fill" id="doom-progress-fill"></div>
+        </div>
+        <div class="doom-progress-meta">
+          <span>INITIALIZING TWO-BODY SOLVER</span>
+          <span id="doom-pct">000%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#sim-title">Skip to simulator</a>
+  <div class="telemetry-bar">
+    <div class="telemetry-inner">
+      <div class="telemetry-group">
+        <span class="mono-tag">SYSTEM // NEUROVA-04</span>
+        <span class="sep">|</span>
+        <span class="mono-tag">MISSION ID <span id="mission-id">NV-0900-45</span></span>
+      </div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#simulator-section" class="is-active" aria-current="location" data-nav-target="simulator-section"><span class="nav-idx">01</span> SIMULATOR</a>
+        <a href="#eval-section" data-nav-target="eval-section"><span class="nav-idx">02</span> EVALUATION</a>
+        <a href="#physics-section" data-nav-target="physics-section"><span class="nav-idx">03</span> PHYSICS</a>
+        <a href="#site-footer" data-nav-target="site-footer"><span class="nav-idx">04</span> CREDITS</a>
+      </nav>
+      <div class="telemetry-group telemetry-right">
+        <span class="mono-tag">SOLVER // HGB+MLP</span>
+        <span class="sep">|</span>
+        <span class="mono-tag">EPOCH UTC <span id="utc-clock">--:--:--</span></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-reticle" aria-hidden="true">
+      <svg viewBox="0 0 88 88" width="88" height="88">
+        <rect x="1" y="1" width="86" height="86" fill="#0A100F" stroke="rgba(157,189,135,0.28)" stroke-width="1"/>
+        <line x1="44" y1="6" x2="44" y2="82" stroke="rgba(157,189,135,0.18)" stroke-width="1"/>
+        <line x1="6" y1="44" x2="82" y2="44" stroke="rgba(157,189,135,0.18)" stroke-width="1"/>
+        <circle cx="44" cy="44" r="26" fill="none" stroke="rgba(157,189,135,0.45)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="44" cy="44" r="12" fill="#16251E" stroke="#9DBD87" stroke-width="1.2"/>
+        <path d="M 80 18 Q 56 26 52 34" fill="none" stroke="#D3A16B" stroke-width="1.2"/>
+        <circle cx="52" cy="34" r="3" fill="#D3A16B"/>
+      </svg>
+    </div>
+    <div class="masthead-copy">
+      <div class="eyebrow-row">
+        <span class="eyebrow">ASTROPHYSICAL IMPACT CLASSIFICATION &amp; REMNANT REGRESSION</span>
+        <span class="coord-chip">FRAME: TARGET-CENTERED TWO-BODY</span>
+      </div>
+      <h1>Prediction of Planetary Collisions</h1>
+      <p>Understanding the outcomes of collisions between planetary bodies requires balancing
+        gravitational binding energy, density structure, and oblique impact geometry. This
+        machine-learning instrument predicts collision regimes and largest-remnant mass fractions
+        from six physical encounter inputs.</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel" id="simulator-section" aria-labelledby="sim-title">
+      <div class="panel-header">
+        <span class="panel-code">SYS.01 // COLLISION SIMULATOR</span>
+        <span class="panel-meta" id="sim-coords">COORDS: M_T 0.90 M_E · V 10.0 KM/S · THETA 45 DEG</span>
+      </div>
+      <div class="panel-body">
+        <h2 id="sim-title">Encounter Parameters &amp; Orbital Telemetry</h2>
+
+        <div class="presets" id="presets" aria-label="Example collisions"></div>
+
+        <div class="sim-grid">
+          <div class="sim-left">
+            <form id="form" autocomplete="off" novalidate>
+            <div class="field">
+              <div class="field-head">
+                <label for="target_mass_me">Target mass</label>
+                <span class="unit">M_EARTH (0.0005–10)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="target_mass_me_r" min="-3.30103" max="1" step="0.001" aria-label="Target mass slider">
+                <input type="number" id="target_mass_me" min="0.0005" max="10" step="any">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="mass_ratio">Projectile / target mass</label>
+                <span class="unit">RATIO (0.01–1)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="mass_ratio_r" min="-2" max="0" step="0.001" aria-label="Mass ratio slider">
+                <input type="number" id="mass_ratio" min="0.01" max="1" step="any">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="target_density">Target density</label>
+                <span class="unit">KG/M³ (500–9000)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="target_density_r" min="500" max="9000" step="50" aria-label="Target density slider">
+                <input type="number" id="target_density" min="500" max="9000" step="50">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="projectile_density">Projectile density</label>
+                <span class="unit">KG/M³ (500–9000)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="projectile_density_r" min="500" max="9000" step="50" aria-label="Projectile density slider">
+                <input type="number" id="projectile_density" min="500" max="9000" step="50">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="impact_velocity_kms">Impact velocity</label>
+                <span class="unit">KM/S (0.05–150)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="impact_velocity_kms_r" min="-1.30103" max="2.17609" step="0.001" aria-label="Impact velocity slider">
+                <input type="number" id="impact_velocity_kms" min="0.05" max="150" step="any">
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="impact_angle_deg">Impact angle</label>
+                <span class="unit">DEG (0 HEAD-ON · 90 GRAZING)</span>
+              </div>
+              <div class="row">
+                <input type="range" id="impact_angle_deg_r" min="0" max="90" step="0.1" aria-label="Impact angle slider">
+                <input type="number" id="impact_angle_deg" min="0" max="90" step="any">
+              </div>
+            </div>
+
+            <p class="hint">TRAINED BANDS // ICY 800–2000 · ROCKY 2500–4500 · IRON-RICH 5000–7800 KG/M³</p>
+            <button type="submit" id="go">Compute collision outcome</button>
+            </form>
+            <div class="doom-watermark" id="doom-watermark" aria-hidden="true">
+              <div class="doom-watermark-stage" id="doom-watermark-stage"></div>
+              <span class="doom-watermark-tag">DOOMSDAY PROTOCOL // ARCHIVAL WATERMARK</span>
+            </div>
+          </div>
+
+          <div class="results" aria-live="polite">
+            <div class="viz-frame">
+              <div class="viz-strip">
+                <span class="viz-strip-accent">ORBITAL ENCOUNTER // KEPLERIAN HYPERBOLA</span>
+                <span id="viz-telemetry">B/B_CRIT -- · ECC --</span>
+              </div>
+              <canvas id="viz" width="560" height="300" role="img"
+                      aria-label="Two-body Keplerian approach trajectory and impact geometry diagram"></canvas>
+              <div class="viz-controls">
+                <button type="button" class="viz-btn" id="replay-approach">Replay impact</button>
+                <label for="approach-phase">TIMELINE</label>
+                <input type="range" id="approach-phase" min="0" max="1" step="0.01" value="0.55">
+                <span class="phase-readout" id="phase-readout">T=0.55</span>
+                <button type="button" class="viz-btn" id="reset-contact">Contact</button>
+                <button type="button" class="viz-btn" id="reset-outcome">Outcome</button>
+              </div>
+            </div>
+
+            <div id="error" class="error" hidden></div>
+            <div id="warn" class="warn" hidden></div>
+
+            <div id="out" class="verdict-panel" hidden>
+              <div class="verdict">
+                <div class="verdict-left">
+                  <span class="chip" id="chip"></span>
+                  <span class="conf" id="conf"></span>
+                </div>
+                <span class="run-stamp" id="run-stamp">PREDICTION UTC --:--:--</span>
+              </div>
+              <p id="desc" class="desc"></p>
+
+              <h3>Class Probabilities</h3>
+              <div id="bars"></div>
+
+              <div class="stats">
+                <div>
+                  <span>Largest remnant (ML)</span>
+                  <b id="remnant"></b>
+                  <small id="remnant-band" class="stat-sub"></small>
+                  <div class="band-meter" aria-hidden="true"><span id="band-fill"></span><i id="band-pt"></i></div>
+                </div>
+                <div><span>Escape velocity</span><b id="vesc"></b></div>
+                <div><span>Velocity ratio v/v<sub>esc</sub></span><b id="vratio"></b></div>
+                <div><span>Energy ratio Q/Q*</span><b id="qratio"></b></div>
+                <div><span>Interacting mass</span><b id="alpha"></b></div>
+                <div><span>Physics reference</span><b id="ref"></b></div>
+              </div>
+            </div>
+
+            <div class="viz-frame phase-frame">
+              <div class="viz-strip">
+                <span class="viz-strip-accent">REGIME PHASE SPACE // V/V_ESC VS IMPACT PARAM B</span>
+                <span id="phase-telemetry">CLICK PLOT TO SAMPLE (B, V/V_ESC)</span>
+              </div>
+              <canvas id="phase-viz" width="560" height="236" role="img"
+                      aria-label="Live ML decision-boundary phase diagram plotting velocity ratio versus impact parameter"></canvas>
+              <div class="phase-legend" aria-label="Phase diagram legend">
+                <span><i style="background:var(--status-merger)"></i>Merger</span>
+                <span><i style="background:var(--status-erosion)"></i>Erosion</span>
+                <span><i style="background:var(--status-critical)"></i>Disruption</span>
+                <span><i style="background:var(--status-grazing)"></i>Hit-and-Run</span>
+                <span class="legend-rule"><i class="rule-amber"></i>b_crit / v_hr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel eval-panel" id="eval-section" aria-labelledby="model-title">
+      <div class="panel-header">
+        <span class="panel-code">SYS.02 // MODEL EVALUATION</span>
+        <div class="eval-header-right">
+          <span class="eval-live-pill"><i class="eval-beacon" aria-hidden="true"></i>LIVE VECTORS</span>
+          <span class="panel-meta">HELD-OUT TEST SPLIT: 20% STRATIFIED</span>
+          <button type="button" class="viz-btn eval-replay-btn" id="replay-eval-plots" title="Replay scroll draw-in animations">Replay plots</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <h2 id="model-title">Validation Metrics &amp; Diagnostic Plots</h2>
+        <div id="metrics" class="metric-row" data-reveal="metrics"></div>
+        <div id="metrics-error" class="warn" hidden></div>
+        <div class="plots eval-plots" id="eval-plots">
+          <figure class="eval-card" data-eval-card="0">
+            <figcaption>
+              <span>FIG 01 // ROW-NORMALISED CONFUSION MATRIX</span>
+              <span class="fig-meta">TEST N = 8,000</span>
+            </figcaption>
+            <div class="eval-chart-host" id="chart-cm" tabindex="0" role="region"
+                 aria-label="Interactive row-normalised confusion matrix across 8,000 test collisions"></div>
+          </figure>
+          <figure class="eval-card" data-eval-card="1">
+            <figcaption>
+              <span>FIG 02 // PERMUTATION FEATURE IMPORTANCE</span>
+              <span class="fig-meta">ALL 14 FEATURES</span>
+            </figcaption>
+            <div class="eval-chart-host" id="chart-imp" tabindex="0" role="region"
+                 aria-label="Interactive permutation feature importance showing Macro-F1 drop across all 14 features"></div>
+          </figure>
+          <figure class="eval-card" data-eval-card="2">
+            <figcaption>
+              <span>FIG 03 // LARGEST REMNANT MASS REGRESSION</span>
+              <span class="fig-meta">P10–P90 BANDS · Y=X</span>
+            </figcaption>
+            <div class="eval-chart-host eval-reg-host" id="chart-reg-wrap" tabindex="0" role="region"
+                 aria-label="Interactive predicted versus actual largest remnant scatter with P10 to P90 conformal uncertainty intervals">
+              <canvas id="chart-reg-canvas"></canvas>
+            </div>
+          </figure>
+          <figure class="eval-card" data-eval-card="3">
+            <figcaption>
+              <span>FIG 04 // TRAINING REGIME CLASS BALANCE</span>
+              <span class="fig-meta">TRAIN N = 32,000</span>
+            </figcaption>
+            <div class="eval-chart-host" id="chart-dist" tabindex="0" role="region"
+                 aria-label="Interactive training regime sample distribution across four impact classes"></div>
+          </figure>
+        </div>
+        <div id="eval-tooltip" class="eval-tooltip" role="status" aria-live="polite" hidden></div>
+        <p class="note" id="model-note"></p>
+      </div>
+    </section>
+
+    <section class="panel note-card" id="physics-section" aria-labelledby="data-title">
+      <div class="panel-header">
+        <span class="panel-code">SYS.03 // PHYSICAL BASIS &amp; SCOPE</span>
+        <span class="panel-meta">SCALING REFERENCE: LEINHARDT &amp; STEWART (2012)</span>
+      </div>
+      <div class="panel-body">
+        <h2 id="data-title">About the Training Data</h2>
+        <p>No public labelled catalogue of planetary collisions exists, so the training set is generated
+          from simplified scaling laws (catastrophic-disruption threshold, oblique-impact interacting
+          mass, largest-remnant law) in the spirit of Leinhardt &amp; Stewart (2012) and Genda et al.
+          (2012), with random uncertainty added to the material strength and regime boundaries. The
+          model learns these relationships from examples and generalises to unseen collisions. It is an
+          educational instrument, not a replacement for 3D SPH simulation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer" aria-label="Site footer, project information, and attributions">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="footer-logo" aria-label="Neurova — back to top">
+            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+              <rect x="1" y="1" width="30" height="30" fill="#0A100F" stroke="rgba(157,189,135,0.35)" stroke-width="1"/>
+              <circle cx="16" cy="16" r="8" fill="none" stroke="#9DBD87" stroke-width="1.2"/>
+              <path d="M 28 7 Q 20 10 19 13" fill="none" stroke="#D3A16B" stroke-width="1.2"/>
+              <circle cx="19" cy="13" r="1.8" fill="#D3A16B"/>
+            </svg>
+            <span class="footer-brand-text">
+              <strong>{{ meta.project_name }}</strong>
+              <span>Planetary Collision Predictor</span>
+            </span>
+          </a>
+
+          <p class="footer-desc">
+            Interactive two-body astrophysical impact simulator pairing analytical gravitational scaling laws with
+            a hierarchical ML regime classifier and split-conformal remnant mass regressor.
+          </p>
+
+          <div class="footer-team-row">
+            <span class="footer-label">Team</span>
+            <strong class="footer-team-name">{{ meta.team_name }}</strong>
+            {% if meta.team_members %}
+            <ul class="footer-team-members">
+              {% for member in meta.team_members %}
+              <li>{{ member }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+
+          <p class="footer-scope">
+            <span>Scope:</span> Trained on 40,000 synthetic scaling-law encounters (32,000 train / 8,000 test).
+            Educational &amp; exploratory scientific instrument&mdash;not a substitute for 3D SPH hydrodynamics.
+          </p>
+        </div>
+
+        <div class="footer-nav-group">
+          <h2 class="footer-heading">Navigate</h2>
+          <ul class="footer-link-list">
+            <li><a href="#simulator-section">Collision Simulator</a></li>
+            <li><a href="#eval-section">Model Evaluation</a></li>
+            <li><a href="#physics-section">Physical Basis &amp; Scope</a></li>
+            <li><a href="#top">Back to top &uarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-group">
+          <h2 class="footer-heading">Resources &amp; API</h2>
+          <ul class="footer-link-list">
+            <li><a href="{{ meta.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub Repository &#8599;</a></li>
+            <li><a href="{{ url_for('health') }}" target="_blank" rel="noopener noreferrer">Health Status (/api/health)</a></li>
+            <li><a href="{{ url_for('metrics') }}" target="_blank" rel="noopener noreferrer">Model Metrics (/api/metrics)</a></li>
+            <li><a href="{{ url_for('limits') }}" target="_blank" rel="noopener noreferrer">Input Limits (/api/limits)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-credits-group">
+          <h2 class="footer-heading">Scientific Basis &amp; Right Owners</h2>
+          <ul class="footer-ref-list">
+            <li>
+              <strong>Leinhardt &amp; Stewart (2012)</strong> &mdash; Disruption scaling <em>Q*<sub>RD</sub></em>,
+              oblique interacting mass, and largest-remnant law (<em>Astrophysical Journal</em>, 745, 79).
+            </li>
+            <li>
+              <strong>Genda, Kokubo &amp; Ida (2012)</strong> &mdash; Grazing velocity boundary &amp; hit-and-run
+              scaling (<em>Astrophysical Journal</em>, 744, 137).
+            </li>
+          </ul>
+          <p class="footer-stack-note">
+            Built with Python, Flask, Waitress, scikit-learn, NumPy, Pandas, Joblib &amp; Matplotlib; typeset in
+            Chakra Petch, Azeret Mono, Exo 2 &amp; Neonderthaw (Google Fonts). All third-party libraries, fonts, and
+            research papers belong to their respective authors and license holders.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>&copy; {{ meta.copyright_year }} {{ meta.copyright_holder }} &middot; {{ meta.license_name }}</span>
+        <div class="footer-bottom-links">
+          <span>Team: {{ meta.team_name }}</span>
+          <a href="{{ meta.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">Top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
